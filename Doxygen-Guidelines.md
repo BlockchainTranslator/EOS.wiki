@@ -1,9 +1,12 @@
-**Table of Contents**
-- [Introduction](#introduction)
-- [How to generate/update the EOS documentation](#how-to-generateupdate-the-eos-documentation)
-- [How to view the EOS documentation](#how-to-view-the-eos-documentation)
-- [How to create doxygen style EOS documentation](#how-to-create-doxygen-style-eos-documentation)
-- [Doxygen Command List](#doxygen-command-list)
+**Table of Contents|目录**
+- [Introduction | 简介](#introduction)
+- [How to generate/update the EOS documentation | 如何生成/更新 EOS 文档
+](#how-to-generateupdate-the-eos-documentation)
+- [How to view the EOS documentation | 如何查看 EOS 文档
+](#how-to-view-the-eos-documentation)
+- [How to create doxygen style EOS documentation | 如何创建 doxygen 格式的 EOS 文档](#how-to-create-doxygen-style-eos-documentation)
+- [Doxygen Command List | Doxygen 命令列表
+](#doxygen-command-list)
   * [brief](#@brief)
   * [class](#class)
   * [defgroup](#defgroup)
@@ -21,8 +24,11 @@
   * [tparam](#tparam)
 
 
-## Introduction
+## Introduction | 简介
 Doxygen is a documentation generator; A tool for writing software reference documentation. The documentation is written within code, and is thus relatively easy to keep up to date.
+
+Doxygen 是一个文档生成器; 一个用于编写软件参考文档的工具。 文档是用代码编写的，因此相对容易保持最新。
+
 
 Doxygen can cross reference documentation and code, so that the reader of a document can easily refer to the actual code. Doxygen extracts documentation from source file comments and has built-in support to generate inheritance diagrams for C++ classes. For more advanced diagrams and graphs, doxygen can use the "dot" tool from Graphviz (http://www.graphviz.org/).
 
