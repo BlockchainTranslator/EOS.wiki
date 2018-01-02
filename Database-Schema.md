@@ -4,15 +4,29 @@
 - [4. Messages](#4-message)
 - [5. Accounts](#5-accounts-collection)
 
+- [1. 主要模式关系](#1-primary-schema-relationships)
+- [2. Blocks](#2-blocks)
+- [3. Transactions](#3-transaction)
+- [4. Messages](#4-message)
+- [5. Accounts](#5-accounts-collection)
+
 ## 1. Primary Schema Relationships
+## 1. 主要模式关系
 
 The following diagram shows the primary schemas for each collection in the database: [Block](#2-blocks), [Transaction](#3-transaction), [Message](#4-message), and [Account](#5-accounts-collection).  To increase performance of reads/queries and reduce overall storage requirements, we have chosen to not denormalize and nest these different entities to show relationships.  This shows the primary key for each collection document and any foreign keys as well.
+
+下图显示了数据库中每个集合的主要模式: [Block](#2-blocks), [Transaction](#3-transaction), [Message](#4-message), 和 [Account](#5-accounts-collection)。 为了提高读取/查询的性能并减少总体存储需求, 我们选择不规范化和嵌套这些不同的实体来显示关系。 这将显示每个集合的主键和外键。
 
 ![EOS Database Schema Diagram (Dawn 2.0)](assets/database_schema-diagram.png?raw=true)
 
 **Conventions**
 
 - Primary and Foreign key fields should end with `_id`, unless it’s a list of keys, in which case the field name should be the plural of the schema type of the referenced object.
+
+**约定**
+
+- 主键和外键字段应以 "_id" 结尾, 除非它表示的是列表, 在这种情况下, 字段名应该是被引用对象的模式类型的复数。
+
 
 ## 2. Blocks
 
@@ -28,6 +42,21 @@ The following diagram shows the primary schemas for each collection in the datab
 | transactions            | _[ObjectId,...]_           |        | List of transaction ids associated with this block |
 | ref_block_prefix        | _Integer_                  |        |                                                    |
 | producer_changes        | _Array_                    |        | Changes to list of producers                       |
+
+## 2. Blocks-区块
+
+| Field                   | Type                       | Ref ID | Description                                        |
+|-------------------------|----------------------------|--------|----------------------------------------------------|
+| id                      | _String_                   | PK     | 系统唯一标识符 |
+| block_num               | _Integer_                  |        | 序号数字标识符|
+| previous                | _String_                   | FK     | 上个区块的SHA256 |
+| timestamp               | _MongoDB Date (timestamp)_ |        | 预定的时间    |
+| transaction_merkle_root | _String_                   |        | 区块产生时的校验和 (SHA256) 
+| producer                | _String_                   | FK     | 区块生产者的账户名                     |
+| producer_signature      | _String_                   |        |    |
+| transactions            | _[ObjectId,...]_           |        | 这个区块关联的交易 ids 集合|
+| ref_block_prefix        | _Integer_                  |        |   |
+| producer_changes        | _Array_                    |        | 区块生产者变更列表    |
 
 
 ### Example
@@ -46,8 +75,7 @@ The following diagram shows the primary schemas for each collection in the datab
 }
 
 ```
-
-## 3. Transaction
+## 3. Transaction 
 
 | Field                   | Type                       | Ref ID | Description                                        |
 |-------------------------|----------------------------|--------|----------------------------------------------------|
@@ -59,6 +87,20 @@ The following diagram shows the primary schemas for each collection in the datab
 | transaction_merkle_root | _String_                   |        | checksum (SHA256) of block when generated          |
 | producer_account_id     | _String_                   | FK     | Account nmae of block producer                     |
 | signatures              | _Array_                    |        | Array of signatures                                |
+
+## 3. Transaction 交易
+
+| Field                   | Type                       | Ref ID | Description                                        |
+|-------------------------|----------------------------|--------|----------------------------------------------------|
+| transaction_id          | _ObjectId_                 | **PK** | 系统唯一标识符 |
+| ref_block_num           | _Integer_                  |        | 引用的区块号 |
+| ref_block_prefix        | _Integer_                  |        | 引用的区块头 |
+| expiration              | _String_                   |        | 交易过期时间 |
+| scope                   | _Array_                    |        | 账户范围     |
+| transaction_merkle_root | _String_                   |        | 区块产生时的校验和 (SHA256) |
+| producer_account_id     | _String_                   | FK     | 区块生产者的账户名 |
+| signatures              | _Array_                    |        | 签名集合  |
+
 
 
 ### Example
@@ -88,6 +130,15 @@ The following diagram shows the primary schemas for each collection in the datab
 | data                 | _Nested document_       |            | A nested document, any format, specific to message in use  |
 | hex_data             | _String_                |            | Hexadecimal representation of data                         |
 
+## 4. Message 消息
+
+| Field                   | Type                       | Ref ID | Description                                        |
+|-------------------------|----------------------------|--------|----------------------------------------------------|
+| code                 | _String_                |            | 合约名称 |
+| type                 | _String_                |            | 行为名称   |
+| authorization        | _Nested_Document_       |            | 授权账户和权限|  
+| data                 | _Nested document_       |            | 内嵌文档, 任何形式的消息 |
+| hex_data             | _String_                |            | 数据的16进制的表现形式   |
 
 ### Example
 ```
@@ -117,6 +168,12 @@ The following diagram shows the primary schemas for each collection in the datab
 | account              | _String_                | FK         | Authorizing account name                                   |
 | permission           | _Permission_            |            | Permission used to authorize transaction                   |
 
+### 授权内嵌文档
+
+| Field                | Type                    | Ref ID     | Description                                                |
+|----------------------|-------------------------|------------|------------------------------------------------------------|
+| account              | _String_                | FK         | 授权账户名  |
+| permission           | _Permission_            |            | 授权交易的权限       | 
 
 ### Example
 ```
@@ -138,6 +195,17 @@ The following diagram shows the primary schemas for each collection in the datab
 | unstaking_balance    | _String_                |        | Unstaking balance                    |
 | last_unstaking_time  | _Date (timestamp)_)     |        | Timestamp of last modified date/time |
 | permissions          | _[Nested document,...]_ |        | Nested permission structure          |
+
+## 5. Accounts (Collection) 账户(集合）
+
+| Field                | Type                    | Ref ID | Description                          |
+|----------------------|-------------------------|--------|--------------------------------------|
+| name                 | _String_                | **PK** | 账户名                         |
+| eos_balance          | _String_                |        | 余额                              |
+| staked_balance       | _String_                |        | 下注账户                       |
+| unstaking_balance    | _String_                |        | 未下注账户                   |
+| last_unstaking_time  | _Date (timestamp)_)     |        | 最后修改时间 |
+| permissions          | _[Nested document,...]_ |        | 内嵌的权限结构         |
 
 
 ### Example
