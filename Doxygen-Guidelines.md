@@ -1,4 +1,11 @@
-**Table of Contents|目录**
+> 本文翻译自：https://github.com/EOSIO/eos/wiki
+>
+> 译者：[区块链中文字幕组 龙心小台](https://github.com/BlockchainTranslator/EOS)
+>
+> 翻译时间：2018-1-1
+
+
+## Table of Contents | 目录
 - [Introduction | 简介](#introduction)
 - [How to generate/update the EOS documentation | 如何生成/更新 EOS 文档
 ](#how-to-generateupdate-the-eos-documentation)
@@ -32,7 +39,7 @@ Doxygen 是一个文档生成器; 一个用于编写软件参考文档的工具�
 
 Doxygen can cross reference documentation and code, so that the reader of a document can easily refer to the actual code. Doxygen extracts documentation from source file comments and has built-in support to generate inheritance diagrams for C++ classes. For more advanced diagrams and graphs, doxygen can use the "dot" tool from Graphviz (http://www.graphviz.org/).
 
-Doxygen 可以交叉引用文档和代码，以便文档的读者可以很容易地参考实际代码。 Doxygen 从源文件注释中提取文档，并具有内置的支持来为 C++ classes 生成继承关系图。 对于更高级的图表和图形，doxygen 可以使用 Graphviz 的 “dot” 工具（http://www.graphviz.org/）。
+Doxygen 可以交叉引用文档和代码，以便文档的读者可以很容易地参考实际代码。 Doxygen 从源文件注释中提取文档，并具有内置的支持来为 C++ 类生成继承关系图。 对于更高级的图表和图形，doxygen 可以使用 Graphviz 的 “dot” 工具（http://www.graphviz.org/）。
 
 Doxygen supports most Unix-like systems, macOS, and Windows.
 It can be downloaded from git, ftp or from the web as source, installer or as zipped version from below location:
@@ -71,7 +78,7 @@ For the EOS repository the configuration file is situated in the root directory 
 
 So to generate or update the EOS documentation from command line, navigate to the root folder of the EOS repository and trigger the document generation as follows
 
-因此，要从命令行生成或更新 EOS 文档，请导航到 EOS 存储库的根文件夹，并按如下所示触发文档生成
+因此，要从命令行生成或更新 EOS 文档，请进入 EOS 存储库的根文件夹，并按如下所示触发文档生成
 
 
 ```
@@ -154,7 +161,7 @@ When using C++ style single line comments, doxygen  parses only comments with ad
 Ordinarily comments are being placed **BEFORE** the actual item, however in certain cases such as
 documenting the members of a file, struct, union, class or enum as well as the parameters of a function, it is sometimes desired to place the documentation block **AFTER** the member.
 
-一般情况下，评论被放在实际内容**之前**，但在某些情况下，如记录文件、结构、联合、类或枚举的成员以及函数的参数时，有时需要将文档块放在成员**之后**。
+一般情况下，注释被放在实际内容**之前**，但在某些情况下，如记录文件、结构、联合、类或枚举的成员以及函数的参数时，有时需要将文档块放在成员**之后**。
 
 For this purpose you have to put an additional < marker in the comment block in order for doxygen to map the information correctly such as demonstrated in below examples:
 
@@ -190,7 +197,7 @@ doxygen 认可的命令清单非常详尽， （可在此找到所有命令的�
 
 However in the EOS documentation we are currently using a small subset of the above list. Below is a full list of commands used in the EOS documentation with explanation:
 
-但是在 EOS 文档中，我们使用的是上面列表种的一小部分。 以下是 EOS 文档中使用的命令的完整列表，并附有说明：
+但是在 EOS 文档中，我们使用的是上面列表中的一小部分。 以下是 EOS 文档中使用的命令的完整列表，及其相关说明：
 
 Note:
 - \<sharp\> braces are used for single word arguments
@@ -209,7 +216,7 @@ Usage: @brief { brief description }
 
 Starts a paragraph that serves as a brief description. For classes and files the brief description will be used in lists and at the start of the documentation page. For class and file members, the brief description will be placed at the declaration of the member and prepended to the detailed description. A brief description may span several lines (although it is advised to keep it brief!). A brief description ends when a blank line or another sectioning command is encountered. If multiple @brief commands are present they will be joined.
 
-标志一段简要说明的开始。 对于类和文件，简要描述将用于列表和文档页面的开头。 对于类和文件的成语，简要描述将放置在成员的声明中，并被放在详细描述之前。 一个简短的描述可能跨越几行（尽管建议保持简短！）。 简要说明在遇到空白行或其他分段命令时结束。 如果存在多个@brief 命令，它们将被连接。
+标志一段简要说明的开始。 对于类和文件，简要描述将用于列表和文档页面的开头。 对于类和文件的成员，简要描述将放置在成员的声明中，并被放在详细描述之前。 一个简短的描述可能跨越几行（尽管建议保持简短！）。 简要说明在遇到空白行或其他分段命令时结束。 如果存在多个@brief 命令，它们将被连接。
 
 #### @class
 Usage: @class \<name\> [\<header-file\>] [\<header-name\>]
@@ -293,8 +300,8 @@ Usage: @param [(dir)] \<parameter-name\> { parameter description }
 Starts a parameter description for a function parameter with name \<parameter-name\>, followed by a description of the parameter. The existence of the parameter is checked and a warning is given if the documentation of this (or any other) parameter is missing or not present in the function declaration or definition.
 The @param command has an optional attribute, (dir), specifying the direction of the parameter. Possible values are "[in]", "[in,out]", and "[out]", note the [square] brackets in this description. When a parameter is both input and output, [in,out] is used as attribute. Here is an example for the function memcpy:
 
-为名称为 \<parameter-name\> 的函数参数添加参数描述，参数描述紧随其后。 如果该函数声明或定义中缺少或不存在此（或其他）参数的文档，则会检查该参数的存在并给出警告。
-@param命令有一个可选的属性（dir），指定参数的方向。 可能的值是“[in]”，“[in，out]”和“[out]”，请注意本说明中的[square]方括号。 当参数既是输入又是输出时，[输入，输出]用作属性。 这里是memcpy函数的一个例子：
+为名称为 \<parameter-name\> 的函数参数添加参数描述，对该参数的描述紧随其后。 该参数的存在会被检查，如果函数声明或定义中缺少或不存在此（或其他）参数的文档，则会发出警告。
+@param 命令有一个可选的属性（dir），指定参数的方向。 可能的值是 “[in]”、“[in，out]” 和 “[out]”，请注意本说明中的[方]括号。 当参数既是输入又是输出时，[in, out]用作属性。 这里是 memcpy 函数的一个示例：
 
 ```
 /*!
@@ -310,6 +317,11 @@ void memcpy(void *dest, const void *src, size_t n);
 The parameter description is a paragraph with no special internal structure. All visual enhancement commands may be used inside the paragraph.
 Multiple adjacent @param commands will be joined into a single paragraph. Each parameter description will start on a new line. The @paramdescription ends when a blank line or some other sectioning command is encountered.
 Note that you can also document multiple parameters with a single @param command using a comma separated list. Here is an example:
+
+参数描述是一个没有特殊内部结构的段落。 所有视觉增强命令都可以在段落内使用。
+多个相邻的 @param 命令将被合并到一个段落中。 每个参数描述将从新行开始。 遇到空行或其他分段命令时，@paramdescription 结束。
+请注意，你也可以使用逗号分隔的列表，使用一个 @param 命令记录多个参数。 下面是一个示例：
+
 ```
 /** Sets the position.
 * @param x,y,z Coordinates of the position in 3D space.
@@ -325,24 +337,28 @@ Usage: @pre { description of the precondition }
 
 Starts a paragraph where the precondition of an entity can be described. The paragraph will be indented. The text of the paragraph has no special internal structure. All visual enhancement commands may be used inside the paragraph. Multiple adjacent @pre commands will be joined into a single paragraph. Each precondition will start on a new line. Alternatively, one @pre command may mention several preconditions. The @pre command ends when a blank line or some other sectioning command is encountered.
 
+开始一段话以描述一个实体的先决条件。 该段将缩进。 该段文本没有特别的内部结构。 所有视觉增强命令都可以在段落内使用。 多个相邻的 @pre 命令将被加入到单个段落中。 每个先决条件将从新的一行开始。 或者，一个 @pre 命令可以提及几个先决条件。 @pre 命令在遇到空行或其他分段命令时结束。
 
 #### @ref
 Usage: @ref \<name\> ["(text)"]
 
 Creates a reference to a named section, subsection, page or anchor. For HTML documentation the reference command will generate a link to the section. For a section or subsection the title of the section will be used as the text of the link. For an anchor the optional text between quotes will be used or \<name\> if no text is specified. For documentation the reference command will generate a section number for sections or the text followed by a page number if \<name\> refers to an anchor.
 
+创建对指定节、子节、页面或锚点的引用。 对于 HTML 文档，引用命令将生成一个指向该部分的链接。 对于节或子节，该节的标题将被用作该链接的文本。 对于锚点，将使用引号之间的可选文本，或如果没有指定文本，则使用\<name\>。 对于文档，如果 \<name\> 指向一个锚点，那么引用命令将为节生成节号或生成后面跟着页码的文本。
 
 #### @return
 Usage: @return { description of the return value }
 
 Starts a return value description for a function. The text of the paragraph has no special internal structure. All visual enhancement commands may be used inside the paragraph. Multiple adjacent @return commands will be joined into a single paragraph. The @return description ends when a blank line or some other sectioning command is encountered.
 
+标志着函数的返回值描述。 该段文本没有特别的内部结构。 所有视觉增强命令都可以在段落内使用。 多个相邻的 @return 命令将被连接成一个段落。 @return 描述在遇到空行或其他分段命令时结束。
 
 #### @section
 Usage: @section \<section-name\> (section title)
 
 Creates a section with name \<section-name\>. The title of the section should be specified as the second argument of the @section command. This command only works inside related page documentation and not in other documentation blocks!
 
+创建名称为\<section-name\>的部分。 该部分的标题应该被指定为 @section 命令的第二个参数。 这个命令仅适用于相关页面文档，不能在其他文档块中使用！
 
 #### @see
 Usage: @see { references }
@@ -350,21 +366,45 @@ Usage: @see { references }
 Starts a paragraph where one or more cross-references to classes, functions, methods, variables, files or URL may be specified. Two names joined by either :: or # are understood as referring to a class and one of its members. One of several overloaded methods or constructors may be selected by including a parenthesized list of argument types after the method name.
 Equivalent to @sa.
 
+开始一个段落，其中可以指定一个或多个对类、函数、方法、变量、文件或 URL 的交叉引用。 通过::或＃连接的两个名字被理解为是指一个类和它的一个成员。 可以通过在方法名称后面包括一个带括号的参数类型列表，来选择几个重载的方法或构造函数中的一个。
+相当于@sa。
 
 #### @subsection
 Usage: @subsection \<subsection-name\> (subsection title)
 
 Creates a subsection with name \<subsection-name\>. The title of the subsection should be specified as the second argument of the @subsection command. This command only works inside a section of a related page documentation block and not in other documentation blocks!
 
+创建一个名为\<subsection-name\>的小节。 该小节的标题应该被指定为 @subsection 命令的第二个参数。 此命令只能在相关页面文档块内运行，而不能在其他文档块中运行。
 
 #### @throws
 Usage: @throws \<exception-object\> { exception description }
 
 Starts an exception description for an exception object with name \<exception-object\>. Followed by a description of the exception. The existence of the exception object is not checked. The text of the paragraph has no special internal structure. All visual enhancement commands may be used inside the paragraph. Multiple adjacent @throws commands will be joined into a single paragraph. Each exception description will start on a new line. The @throws description ends when a blank line or some other sectioning command is encountered. Equivalent to @throw.
 
+为名称为\<exception-object\>的异常对象进行异常说明。 紧随其后的是对该例外的描述。 不检查是否存在异常对象。 该段文本没有特别的内部结构。 所有视觉增强命令都可以在段落内使用。 多个相邻的 @throws 命令将被加入到一个段落中。 每个异常描述将从新行开始。 @throws 描述在遇到空行或其他分段命令时结束。 相当于@throw。
 
 #### @tparam
 Usage: @tparam \<template-parameter-name\> { description }
 
 Starts a template parameter for a class or function template parameter with name \<template-parameter-name\>, followed by a description of the template parameter.
 Otherwise similar to @param.
+
+为名称为\<template-parameter-name\>的类或函数模板参数启动模板参数，后跟对模板参数的描述。
+除此之外，类似于@param。
+
+
+----------------------------------------------------
+
+#### 区块链中文字幕组
+
+致力于前沿区块链知识和信息的传播，为中国融入全球区块链世界贡献一份力量。
+
+如果您懂一些技术、懂一些英文，欢迎加入我们，加微信号:w1791520555。
+
+[点击查看项目GITHUB，及更多的译文...](https://github.com/BlockchainTranslator/EOS)
+
+本文由[币乎社区（bihu.com）](http://www.bihu.com)内容支持计划奖励。
+
+版权所有，转载需完整注明以上内容。
+
+----------------------------------------------------
