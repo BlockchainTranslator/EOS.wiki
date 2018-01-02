@@ -4,7 +4,7 @@
 ](#how-to-generateupdate-the-eos-documentation)
 - [How to view the EOS documentation | 如何查看 EOS 文档
 ](#how-to-view-the-eos-documentation)
-- [How to create doxygen style EOS documentation | 如何创建 doxygen 格式的 EOS 文档](#how-to-create-doxygen-style-eos-documentation)
+- [How to create doxygen style EOS documentation | 如何创建 doxygen 样式的 EOS 文档](#how-to-create-doxygen-style-eos-documentation)
 - [Doxygen Command List | Doxygen 命令列表
 ](#doxygen-command-list)
   * [brief](#@brief)
@@ -27,22 +27,33 @@
 ## Introduction | 简介
 Doxygen is a documentation generator; A tool for writing software reference documentation. The documentation is written within code, and is thus relatively easy to keep up to date.
 
-Doxygen 是一个文档生成器; 一个用于编写软件参考文档的工具。 文档是用代码编写的，因此相对容易保持最新。
+Doxygen 是一个文档生成器; 一个用于编写软件参考文档的工具。 文档是用代码编写的，因此相对容易更新。
 
 
 Doxygen can cross reference documentation and code, so that the reader of a document can easily refer to the actual code. Doxygen extracts documentation from source file comments and has built-in support to generate inheritance diagrams for C++ classes. For more advanced diagrams and graphs, doxygen can use the "dot" tool from Graphviz (http://www.graphviz.org/).
+
+Doxygen 可以交叉引用文档和代码，以便文档的读者可以很容易地参考实际代码。 Doxygen 从源文件注释中提取文档，并具有内置的支持来为 C++ classes 生成继承关系图。 对于更高级的图表和图形，doxygen 可以使用 Graphviz 的 “dot” 工具（http://www.graphviz.org/）。
 
 Doxygen supports most Unix-like systems, macOS, and Windows.
 It can be downloaded from git, ftp or from the web as source, installer or as zipped version from below location:
 http://www.stack.nl/~dimitri/doxygen/download.html
 
+Doxygen 支持大多数类 Unix 系统、macOS 和 Windows。
+它可以作为源、安装程序从 git、ftp 或网上下载，也可以从下面网址下载到压缩版本：
+http://www.stack.nl/~dimitri/doxygen/download.html
 
-## How to generate/update the EOS documentation
+## How to generate/update the EOS documentation | 如何生成/更新 EOS 文档
 After downloading and installing doxygen, it needs to be run in order to analyze all source code comments and build the corresponding documentation.
+
+下载并安装 doxygen 之后，需要运行它以分析所有的源代码注释并建立相应的文档。
 
 To be configurable, doxygen uses a configuration file to determine all of its settings. The configuration file is a free-form ASCII text file, which consists of a list of assignment statements and a structure similar to that of a Makefile.
 
+为了可配置，doxygen 使用一个配置文件来确定它的所有设置。 配置文件是一个自由格式的 ASCII 文本文件，它由一个赋值语句列表和一个类似于Makefile 的结构组成。
+
 To generate the documentation you point doxygen to the configuration file as a parameter as follows:
+
+要生成文档，可以将 doxygen 指向配置文件作为参数，如下所示：
 
 ```
 doxygen <config-file>
@@ -50,34 +61,56 @@ doxygen <config-file>
 An alphabetical index of the tags that are supported in the configuration file is situated here:
 https://www.stack.nl/~dimitri/doxygen/manual/config.html
 
+配置文件中支持的标签的字母索引位于以下位置：
+https://www.stack.nl/~dimitri/doxygen/manual/config.html
+
 
 For the EOS repository the configuration file is situated in the root directory of the repository (eos.doxygen).
 
+对于 EOS 存储库，配置文件位于存储库的根目录（eos.doxygen）中。
+
 So to generate or update the EOS documentation from command line, navigate to the root folder of the EOS repository and trigger the document generation as follows
+
+因此，要从命令行生成或更新 EOS 文档，请导航到 EOS 存储库的根文件夹，并按如下所示触发文档生成
+
 
 ```
 doxygen build/eos.doxygen
 ```
 If you don't have build/eos.doxygen, you will need to build EOS first. Check this [guide](Local-Environment#2-building-eos) for the steps.
 
+如果你没有 build/eos.doxygen，你需要先构建 EOS。 有关步骤，请查看本[指南](Local-Environment#2-building-eos)。
+
 After the above command is executed, you will be able to find the updated documents inside `build/docs/html`
 
+执行上述命令后，你将能够在`build / docs / html`中找到更新的文档。
 
-## How to view the EOS documentation
+## How to view the EOS documentation | 如何查看 EOS 文档
 
 The EOS doxygen configuration file is set up, so that the documentation will be created as a series of connected HTML files.
+
+EOS doxygen 配置文件已经完成设置，因此文档将被创建为一系列连接的 HTML 文件。
 
 The generated HTML documentation can be viewed via browser, whereas the document root is the index.html file in the docs subfolder of the EOS repository. A direct link can be found here:
 https://eosio.github.io/eos/
 
+生成的 HTML 文档可以通过浏览器查看，而文档根目录是 EOS 存储库的文档子文件夹中的 index.html 文件。 链接如下：
+https://eosio.github.io/eos/
 
-## How to create doxygen style EOS documentation
+
+## How to create doxygen style EOS documentation | 如何创建 doxygen 样式的 EOS 文档
 
 For information to be picked up by doxygen, it needs to be contained in a special comment block.
 
+要想让信息被 doxygen 识取，它需要包含在一个特殊的注释块中。
+
 A special comment block is a C or C++ style comment block with some additional markings, so doxygen knows it is a piece of structured text that needs to end up in the generated documentation.
 
+一个特殊的注释块是带有一些附加标记的 C 或 C++ 样式注释块，因此 doxygen 知道它是一个结构化文本的一部分，需要被包含在生成的文档中。
+
 Doxygen picks up information in all allowed standard comment blocks, such as in the following multiline comment examples:
+
+Doxygen 在所有允许的标准注释块中提取信息，例如下面的多行注释示例：
 
 ```
 /**
@@ -105,6 +138,9 @@ Doxygen picks up information in all allowed standard comment blocks, such as in 
  */
 ```
 When using C++ style single line comments, doxygen  parses only comments with additional slashes, such as:
+
+当使用 C++ 样式的单行注释时，doxygen 只解析带有额外斜线的注释，比如：
+
 ```
 /// <A short one line description>
 ///
@@ -118,7 +154,11 @@ When using C++ style single line comments, doxygen  parses only comments with ad
 Ordinarily comments are being placed **BEFORE** the actual item, however in certain cases such as
 documenting the members of a file, struct, union, class or enum as well as the parameters of a function, it is sometimes desired to place the documentation block **AFTER** the member.
 
+一般情况下，评论被放在实际内容**之前**，但在某些情况下，如记录文件、结构、联合、类或枚举的成员以及函数的参数时，有时需要将文档块放在成员**之后**。
+
 For this purpose you have to put an additional < marker in the comment block in order for doxygen to map the information correctly such as demonstrated in below examples:
+
+为了达到这个目的，你必须在注释块中添加一个 < 标记，以便 doxygen 能够正确地映射信息，如下面的例子所示：
 
 ```
 int var; /**< Detailed description after the member */
@@ -128,6 +168,8 @@ int var; /**< Detailed description after the member */
 int var; ///< Detailed description after the member
 ```
 Special commands such as param and return in the above examples start either with a backslash (\) or an at-sign (@), so both of the following choices are equivalent:
+
+上述示例中的特殊命令（如 param 和 return）可以以反斜杠（\）或 at 符号（@）开头，因此以下两个选项都是等效的：
 
 ```
 /**
@@ -140,11 +182,15 @@ Special commands such as param and return in the above examples start either wit
 */
 ```
 
-## Doxygen Command List
+## Doxygen Command List | Doxygen 命令列表
 
 The list of commands recognised by doxygen is quite exhaustive; (An alphabetically sorted list of all commands can be found here: http://www.stack.nl/~dimitri/doxygen/manual/commands.html).
 
+doxygen 认可的命令清单非常详尽， （可在此找到所有命令的按字母顺序排列的列表：http://www.stack.nl/~dimitri/doxygen/manual/commands.html）。
+
 However in the EOS documentation we are currently using a small subset of the above list. Below is a full list of commands used in the EOS documentation with explanation:
+
+但是在 EOS 文档中，我们使用的是上面列表种的一小部分。 以下是 EOS 文档中使用的命令的完整列表，并附有说明：
 
 Note:
 - \<sharp\> braces are used for single word arguments
@@ -152,19 +198,30 @@ Note:
 - {curly} braces are used for arguments that extends until the next paragraph
 - [square] brackets are used for optinal arguments
 
+注意：
+- \<尖\>括号用于单个单词的参数
+- （圆）括号用于扩展到行尾的参数
+- {卷曲}括号用于扩展到下一段落的参数
+- [方]括号用于最优参数
 
 #### @brief
 Usage: @brief { brief description }
 
 Starts a paragraph that serves as a brief description. For classes and files the brief description will be used in lists and at the start of the documentation page. For class and file members, the brief description will be placed at the declaration of the member and prepended to the detailed description. A brief description may span several lines (although it is advised to keep it brief!). A brief description ends when a blank line or another sectioning command is encountered. If multiple @brief commands are present they will be joined.
 
+标志一段简要说明的开始。 对于类和文件，简要描述将用于列表和文档页面的开头。 对于类和文件的成语，简要描述将放置在成员的声明中，并被放在详细描述之前。 一个简短的描述可能跨越几行（尽管建议保持简短！）。 简要说明在遇到空白行或其他分段命令时结束。 如果存在多个@brief 命令，它们将被连接。
 
 #### @class
 Usage: @class \<name\> [\<header-file\>] [\<header-name\>]
 
 Indicates that a comment block contains documentation for a class with name \<name\>. Optionally a header file and a header name can be specified. If the header-file is specified, a link to a verbatim copy of the header will be included in the HTML documentation. The \<header-name\> argument can be used to overwrite the name of the link that is used in the class documentation to something other than \<header-file\>. With the \<header-name\> argument you can also specify how the include statement should look like, by adding either quotes or sharp brackets around the name. Sharp brackets are used if just the name is given.
 
+表示注释块包含名称为\<name\>的类的文档。 可以选择指定头文件和头名称。 如果指定了头文件，则 HTML 文档中将包含指向头文件逐字副本的链接。 \<header-name\> 参数可用于覆盖类文档中的链接的名称，使其不再是\<header-file\>。 使用\<header-name\>参数，你还可以通过在名称周围添加引号或尖括号来指定 include 语句的外观。 如果仅指定名称，则使用尖括号。
+
 Example:
+
+例子：
+
 ```
 /* A dummy class */
 class Test
@@ -185,6 +242,8 @@ Usage: @defgroup \<name\> (group title)
 Indicates that a comment block contains documentation for a group of classes, files or namespaces. This can be used to categorize classes, files or namespaces, and document those categories. You can also use groups as members of other groups, thus building a hierarchy of groups.
 The \<name\> argument should be a single-word identifier.
 
+表示注释块包含一组类、文件或命名空间的文档。 这可以用来对类、文件或命名空间进行分类，并记录这些类别。 你也可以使用组作为其他组的成员，从而构建组的层次结构。
+\<name\>参数应为一个单字标识符。
 
 #### @file
 Usage: @file [\<name\>]
@@ -193,7 +252,14 @@ Indicates that a comment block contains documentation for a source or header fil
 Important:
 The documentation of global functions, variables, typedefs, and enums will only be included in the output if the file they are in is documented as well.
 
+表示注释块包含名称为\<name\>的源文件或头文件。 如果单独的文件名不唯一，则文件名可能包括（部分）路径。 如果省略文件名（即 @file 后面的行留空），那么包含 @file 命令的文档块将属于它所在的文件。
+重要：
+全局函数，变量，typedef 和枚举的文档将只包含在输出中，如果它们所在的文件也记录在文件中。
+
 Example:
+
+例子：
+
 ```
 /** @file file.h
 * A brief file description.
@@ -212,18 +278,24 @@ Usage: @ingroup (\<groupname\> [\<groupname\> \<groupname\>])
 
 If the @ingroup command is placed in a comment block of a class, file or namespace, then it will be added to the group or groups identified by \<groupname\>.
 
+如果 @ingroup 命令被放置在类、文件或命名空间的注释块中，那么它将被添加到 \<groupname\> 标识的组中。
 
 #### @note
 Usage: @note { text }
 
 Starts a paragraph where a note can be entered. The paragraph will be indented. The text of the paragraph has no special internal structure. All visual enhancement commands may be used inside the paragraph. Multiple adjacent @note commands will be joined into a single paragraph. Each note description will start on a new line. Alternatively, one @note command may mention several notes. The @note command ends when a blank line or some other sectioning command is encountered.
 
+标志一个可以输入注释的段落的开始。 该段将缩进。 该段文本没有特别的内部结构。 所有视觉增强命令都可以在段落内使用。 多个相邻的 @note 命令将被合并到一个段落中。 每个注释说明将从新行上开始。 或者，一个 @note 命令可能会提到几个注释。 @note 命令在遇到空行或其他分段命令时结束。
 
 #### @param
 Usage: @param [(dir)] \<parameter-name\> { parameter description }
 
 Starts a parameter description for a function parameter with name \<parameter-name\>, followed by a description of the parameter. The existence of the parameter is checked and a warning is given if the documentation of this (or any other) parameter is missing or not present in the function declaration or definition.
 The @param command has an optional attribute, (dir), specifying the direction of the parameter. Possible values are "[in]", "[in,out]", and "[out]", note the [square] brackets in this description. When a parameter is both input and output, [in,out] is used as attribute. Here is an example for the function memcpy:
+
+为名称为 \<parameter-name\> 的函数参数添加参数描述，参数描述紧随其后。 如果该函数声明或定义中缺少或不存在此（或其他）参数的文档，则会检查该参数的存在并给出警告。
+@param命令有一个可选的属性（dir），指定参数的方向。 可能的值是“[in]”，“[in，out]”和“[out]”，请注意本说明中的[square]方括号。 当参数既是输入又是输出时，[输入，输出]用作属性。 这里是memcpy函数的一个例子：
+
 ```
 /*!
 * Copies bytes from a source memory area to a destination memory area,
