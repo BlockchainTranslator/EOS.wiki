@@ -3,7 +3,7 @@
 
 > 本文翻译自：https://github.com/EOSIO/eos/wiki
 >
-> 译者：[区块链中文字幕组](https://github.com/BlockchainTranslator/EOS) 鱼 何德林
+> 译者：[区块链中文字幕组](https://github.com/BlockchainTranslator/EOS)
 >
 > 翻译时间：2017-12-24
 >
