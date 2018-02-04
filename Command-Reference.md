@@ -33,7 +33,7 @@
 | Contract - Deploy 智能合约 - 布署| $ eosc set contract ../${contract}.wast ../${contract}.abi | [View 查看](#deploy-contract) |
 | Contract - Query ABI 智能合约 - 查询 ABI| $ eosc get code --a ${contract}.abi ${contract} | [View 查看](#query-contract-abi) |
 | Contract - Push Message 智能合约 - 发送消息| $ eosc push message ${contract} ${action} ${param} -S ${scope_1} -S ${scope_2} -p ${account}@active | [View 查看](#push-message-to-contract) |
-| Contract - Query table 智能合约 - 查看表格数据| $ eosc get table ${field} ${contract} ${table} | [View 查看](#querying-contract) |
+| Contract - Query table 智能合约 - 查看表数据| $ eosc get table ${field} ${contract} ${table} | [View 查看](#querying-contract) |
 
 
 ## eosd command
@@ -206,7 +206,7 @@ $ eosc get transaction eb4b94b72718a369af09eb2e7885b3f494dd1d8a20278a6634611d5ed
 }
 ```
 
-### Get Transaction by account | 取帐户的交易
+### Get Transaction by account | 获取帐户的交易信息
 We can also query list of transactions performed by certain account starting from recent one
 
 可以查询特定帐户的交易列表，最近的交易排在前面。
@@ -281,7 +281,7 @@ $ eosc transfer inita tester 1000
 
 Create wallet without specifying a name, the wallet will be created with the name 'default'
 
-创建钱包时如果没有指定名称，将使用'default'作为钱包名。
+创建钱包时如果没有指定名称，将使用 'default' 作为钱包名。
 
 ```base
 $ eosc wallet create
@@ -320,7 +320,7 @@ Wallets:
 ### Import key to wallet | 导入密钥到钱包
 Note: If you do not hold an account key, you will need to use the create account command to first create account keys.
 
-注意：如果没有帐户密钥，需要使用 create account 命令先建一个帐户的密钥。
+注意：如果没有帐户密钥，需要使用 create account 命令先建帐户密钥。
 
 ```base
 $ eosc wallet import 5KQwrPbwdL6PhXujxW37FSSQZ1JiwsST4cqQzDeyXtP79zkvFD3
@@ -387,7 +387,7 @@ In order to create an account you will need two new keys: owner and active. You 
 
 This will be your owner key,
 
-创建账号需要两个新的私钥：owner 和 active。你可以让 `eosc` 创建它们。
+创建账号需要两组新的密钥：owner 和 active。你可以让 `eosc` 创建它们。
 
 这将是你的 owner 密钥,
 
@@ -397,7 +397,7 @@ public: EOS4toFS3YXEQCkuuw1aqDLrtHim86Gz9u3hBdcBw5KNPZcursVHq
 private: 5JKbLfCXgcafDQVwHMm3shHt6iRWgrr9adcmt6vX3FNjAEtJGaT
 ```
 And this will be your active key,
-这是你的 active 私钥,
+这是你的 active 密钥,
 
 ```base
 $ eosc create key
@@ -411,7 +411,7 @@ Note: eosc does not save the generated private key.
 ### Create account | 创建帐户
 You will need your EOS keys in order to create an account, you must either have your EOS keys registered on the Ethereum network or you can use the [create keys](#create-keys) function to create a new sets of keys
 
-创建用户帐号需要 EOS 密钥，可以用在以太坊网络上注册的 EOS 密钥，也可以使用 [create keys](#create-keys) 函数来创建一套密钥。
+创建用户帐号需要 EOS 密钥，可以用在以太坊网络上注册的 EOS 密钥，也可以使用 [create keys](#create-keys) 函数来创建密钥。
 
 ```base
 $ eosc create account inita tester EOS4toFS3YXEQCkuuw1aqDLrtHim86Gz9u3hBdcBw5KNPZcursVHq EOS7d9A3uLe6As66jzN8j44TXJUqJSK3bFjjEEqR4oTvNAB3iM9SA
@@ -504,9 +504,9 @@ To modify permissions of an account, you must have the authority over the accoun
 
 The first example associates a new key to the active permissions of an account
 
-修改一个帐户的权限，你必需要有这个帐户的权力和对应修改权限。`set account permission`命令可能会更改，因此它的关联类没有完整文档化。
+修改一个帐户的权限，你必需要有控制这个帐户的权力和对应修改权限。`set account permission` 命令以后可能会更改，因此它的关联类没有完整文档化。
 
-第一个示例为了激活帐户权限的加入一个新的键值。
+第一个示例：在激活的帐户权限中加入一个新的键值。
 ```bash
 $ eosc set account permission test active '{"threshold" : 1, "keys" : [{"permission":{"key":"EOS8X7Mp7apQWtL6T2sfSZzBcQNUqZB7tARFEm9gA9Tn9nbMdsvBB","permission":"active"},"weight":1}], "accounts" : [{"permission":{"account":"acc2","permission":"active"},"weight":50}]}' owner
 ```
@@ -575,9 +575,9 @@ To upload a contract to the blockchain, you must first hold an account and a wal
 Secondly, you will need your contract files (.wast) and its abi (.abi).
 Then you may proceed with setting the code.
 
-为了上传智能合约到区块链，你必需首先有一个帐户并且一个钱包中未锁定的帐户。
+为了上传智能合约到区块链，你必需首先拥有一个帐户并且一个具有未锁定的帐户的钱包。
 另外，你需要有合约文件(.wast)和(.abi)
-然后您可以继续设置代码。
+然后您就可以继续设置代码。
 ```
 $ eosc set contract currency ../../../contracts/currency/currency.wast ../../../contracts/currency/currency.abi
 Reading WAST...
@@ -724,7 +724,7 @@ $ cat currency.abi
 
 From the above abi, we can see that currency contract accepts an action called transfer that accepts message with fields from, to, and amount.
 
-从上面的 abi中, 我们可以看到这个货币合约接受一个动作叫 transfer， 它授受带有 from, to, 和 amount 三个参数的消息。
+从上面的 abi 中, 我们可以看到这个货币合约接受一个命令叫 transfer， 它授受带有 from, to, 和 amount 三个参数的消息。
 ```
 $ ./eosc push message currency transfer '{"from":"currency","to":"tester","amount":50}' -S currency -S tester -p currency@active
 1589302ms thread-0   main.cpp:271                  operator()           ] Converting argument to binary...
@@ -805,7 +805,7 @@ $ cat currency.abi
 
 You can query the table specifying the necessary fields.
 
-您可以查询指定字段的表格。
+您可以查询表中指定的字段。
 ```
 $ eosc get table inita currency account
 {
@@ -839,7 +839,7 @@ $ eosc ${command} ${subcommand} -s ${param}
 
 Instead of using the wallet functionality built-in to eosd, you can also use a separate wallet app which can be found inside programs/eos-walletd. By default, port 8888 is used by eosd, so choose another port for the wallet app.
 
-也可以不使用 eosd 内置的钱包功能，programs/eos-walletd 是一个单独的钱包应用程序。 默认情况下，eosd 使用端口 8888，因此请为此钱包应用选择另一个端口。
+也可以不使用 eosd 内置的钱包功能，programs/eos-walletd 是一个单独的钱包应用程序。 默认情况下，eosd 使用了端口 8888，因此请为此钱包应用选择另一个端口。
 
 ```
 $ eos-walletd --http-server-endpoint 127.0.0.1:8887
