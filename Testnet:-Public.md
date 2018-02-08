@@ -11,17 +11,17 @@
 
 The Public Testnet exists to support developers and testers who are already working with their own standalone (private) testnet and who want to test their code on a public net, but without the issues and restrictions of working on a public production net ("mainnet").
 
-公共测试网是为了已经在使用自己的独立(私有)测试网的开发人员和测试人员准备的，他们希望在公共网上测试他们的代码，没有公共生产网(主网)上工作的问题和限制。
+公共测试网是为，已经在使用自己独立(私有)测试网开发人员和测试人员准备的，他们希望在公共网上测试他们的代码，没有公共生产网(主网)上工作的问题和限制。
 
 The Public Testnet allows developers to work with free test tokens, provided during signup. Access the signup page [here](https://docs.google.com/forms/d/e/1FAIpQLSel3HVFb22zYaAJfUtu_IzFgIJ4OATb0jQ3H2FV-HbwnJ090g/viewform).
 
-公共测试网允许开发人员使用免费的测试代币，注册时提供的。[在这里访问注册页面](https://docs.google.com/forms/d/e/1FAIpQLSel3HVFb22zYaAJfUtu_IzFgIJ4OATb0jQ3H2FV-HbwnJ090g/viewform)。
+公共测试网允许开发人员使用，注册时免费提供的测试代币。[在这里访问注册页面](https://docs.google.com/forms/d/e/1FAIpQLSel3HVFb22zYaAJfUtu_IzFgIJ4OATb0jQ3H2FV-HbwnJ090g/viewform)。
 
 ## Differences between Testnet and Mainnet | 测试网和主网的区别
 
 There are several differences between the Public Testnet and the public Mainnet. As of this writing, they include:
 
-公共测试网和公共主网之间有一些区别。在撰写本文时，它们包括:
+公共测试网和公共主网之间有一些区别。在撰写本文时，存在的区别包括:
 
 * Existence. The public mainnet doesn't exist yet, and the public testnet does.
 
@@ -37,17 +37,17 @@ There are several differences between the Public Testnet and the public Mainnet.
 
 * Versions. The Testnet can actually include multiple testnets with different addresses and different reset cycles, depending on the needs and desires of the development community.
 
-* 版本。 测试网络实际上可以包含多个测试网络，具有不同地址和不同复位周期，具体取决于开发社区的需求。
+* 版本。 测试网络实际上可以包含多个测试网络，具有不同地址和不同重置周期，具体取决于开发社区的需求。
 
 * Hosting. The Testnet is currently configured such that block-producing nodes will only be run on hosts set up and operated by the core developers. The Mainnet's block producing nodes will run on hosts selected by a vote of the token holders.
 
-* 主机 测试网络目前已经配置好，区块生成节点只能在核心开发人员设置和操作的主机上运行。主网的块产生节点将运行在由令牌持有者投票选择的主机上。
+* 主机 测试网络目前已经配置好，区块生成节点只能在核心开发人员设置和操作的主机上运行。主网的区块生产节点，将运行在由令牌持有者投票选择的主机上。
 
 ## Nodes | 节点
 
 The Testnet consists of block-producing nodes and non-producing nodes.
 
-测试网络由区块生成节点和非生成节点组成。
+测试网络由区块生产节点和非生产节点组成。
 
 ## Public Testnet Endpoints | 公共测试网络的接入点
 
@@ -90,7 +90,7 @@ Modify block-interval-seconds to match the testnet, which is 2. Otherwise, your 
 
 You can connect your local eosc with public testnet by using the http endpoint as the hostname and port 80:
 
-您可以连接本地eosc和公共testnet，通过使用http端点作为主机名，端口为80:
+您可以使用http端点作为主机名，连接本地eosc和公共testnet，端口为80:
 
     $ eosc -H ${http_endpoint} -p 80 ${options} ${subcommand}
 
@@ -102,7 +102,7 @@ Furthermore, public testnet does not provide any wallet functionality. In order 
 
     # this will create a data-dir folder inside your current working directory, this data-dir folder will contain your private keys encrypted with the wallet password
 
-    这将在当前工作目录中创建一个data dir文件夹，data dir文件夹将包含你的私匙，使用钱包密码加密过的
+    这将在当前工作目录中创建一个data dir文件夹，data dir文件夹将包含你的私匙，使用钱包密码加密过的。
 
 Then specify your local wallet endpoint and port when using eosc, unless you override it, wallet_endpoint will be localhost and wallet_port will be 8888.
 
@@ -139,7 +139,7 @@ If you applied for an account through the faucet, your EOS public key is the key
 
 Once you have your account name, you can choose how you would like to interact with EOS.
 
-一旦你有的帐户名，你可以选择如何喜欢的方式与EOS交互。
+一旦你有帐户名，你可以选择如何喜欢的方式与EOS交互。
 
 ## Web Wallet (End Users) | Web钱包（终端用户）
 
